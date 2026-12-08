@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.env
+.env.*
+*.log
+pgdata
+postgres-data
+docker-data
+backups
+*.dump

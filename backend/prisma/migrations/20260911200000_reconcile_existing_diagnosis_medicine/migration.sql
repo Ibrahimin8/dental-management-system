@@ -1,0 +1,3 @@
+-- Reconciliation migration.
+-- Diagnosis and Medicine already exist in the database.
+-- This migration records their existing schema in Prisma Migrate history.

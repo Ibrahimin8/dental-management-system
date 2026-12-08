@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+pgdata/
+postgres-data/
+docker-data/
+backups/
+/backend/pg_dump
+/backend/dental_management_backup.sql
+*.dump

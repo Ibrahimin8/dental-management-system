@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    env_file:
+      - ./backend/.env.docker
+    depends_on:
+      - postgres
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:8081:80"
+  postgres:
+    image: postgres:17
+    container_name: dental_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dental_admin
+      POSTGRES_PASSWORD: dental_password
+      POSTGRES_DB: dental_management
+    ports:
+      - "5433:5432"
+    volumes:
+      - dental_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  dental_postgres_data:
