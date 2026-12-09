@@ -6,21 +6,22 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // CORS Configuration
+  const allowedOrigins = (
+    process.env.CORS_ORIGINS ?? 'http://localhost:5173,http://localhost:8081'
+  )
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
   app.enableCors({
-    origin: [
-      'http://localhost:5173', // React/Vite frontend
-      'http://localhost:3000', // NestJS/Swagger
-    ],
+    origin: allowedOrigins,
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
     credentials: true,
   });
 
-  // Global API Prefix
   app.setGlobalPrefix('api');
 
-  // Global Validation
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -29,12 +30,10 @@ async function bootstrap() {
     }),
   );
 
-  // Swagger Configuration
   const config = new DocumentBuilder()
     .setTitle('Dental Management System API')
     .setDescription('API for Dental Clinic Management System')
     .setVersion('1.0.0')
-    .addServer('http://localhost:3000', 'Local Development Server')
     .addBearerAuth(
       {
         type: 'http',
@@ -44,7 +43,6 @@ async function bootstrap() {
       },
       'access-token',
     )
-    //.addSecurityRequirements('access-token')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
@@ -55,11 +53,10 @@ async function bootstrap() {
     },
   });
 
-  const port = process.env.PORT ?? 3000;
-  await app.listen(port);
+  const port = Number(process.env.PORT ?? 3000);
+  await app.listen(port, '0.0.0.0');
 
-  console.log(`🚀 API running on: http://localhost:${port}/api`);
-  console.log(`📚 Swagger running on: http://localhost:${port}/api/docs`);
+  console.log(`API listening on port ${port}. Swagger available at /api/docs`);
 }
 
 bootstrap();
