@@ -12,3 +12,4 @@ backups/
 /backend/pg_dump
 /backend/dental_management_backup.sql
 *.dumpbackend/*.sql 
+*.sql 
