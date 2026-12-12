@@ -13,3 +13,4 @@ backups/
 /backend/dental_management_backup.sql
 *.dumpbackend/*.sql 
 *.sql 
+*.sql
