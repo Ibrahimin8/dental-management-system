@@ -220,7 +220,7 @@ model MedicalHistory {
 
 model DentalRecord {
   id            Int      @id @default(autoincrement())
-  appointmentId Int
+  appointmentId Int? // Legacy records stay unlinked until their appointment is verified.
   patientId     Int
   dentistId     Int
   toothNumber   String?
@@ -230,7 +230,7 @@ model DentalRecord {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  appointment Appointment @relation(fields: [appointmentId], references: [id])
+  appointment Appointment? @relation(fields: [appointmentId], references: [id])
   patient     Patient     @relation(fields: [patientId], references: [id])
   dentist     Dentist     @relation(fields: [dentistId], references: [id])
   treatments  Treatment[]
@@ -244,7 +244,7 @@ model DentalRecord {
 
 model TreatmentPlan {
   id            Int                 @id @default(autoincrement())
-  appointmentId Int
+  appointmentId Int? // Legacy plans stay unlinked until their appointment is verified.
   patientId     Int
   name          String
   description   String?
@@ -253,7 +253,7 @@ model TreatmentPlan {
   createdAt     DateTime            @default(now())
   updatedAt     DateTime            @updatedAt
 
-  appointment Appointment @relation(fields: [appointmentId], references: [id])
+  appointment Appointment? @relation(fields: [appointmentId], references: [id])
   patient     Patient     @relation(fields: [patientId], references: [id])
   treatments  Treatment[]
   invoices    Invoice[]
@@ -376,7 +376,7 @@ model AuditLog {
 
 model Diagnosis {
   id             Int      @id @default(autoincrement())
-  appointmentId  Int
+  appointmentId  Int? // Legacy diagnoses stay unlinked until their appointment is verified.
   patientId      Int
   dentalRecordId Int?
   dentistId      Int
@@ -386,7 +386,7 @@ model Diagnosis {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  appointment  Appointment   @relation(fields: [appointmentId], references: [id])
+  appointment  Appointment?  @relation(fields: [appointmentId], references: [id])
   patient      Patient       @relation(fields: [patientId], references: [id])
   dentalRecord DentalRecord? @relation(fields: [dentalRecordId], references: [id])
   dentist      Dentist       @relation(fields: [dentistId], references: [id])
