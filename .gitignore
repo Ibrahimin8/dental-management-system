@@ -11,4 +11,6 @@ docker-data/
 backups/
 /backend/pg_dump
 /backend/dental_management_backup.sql
-*.dump
+*.dumpbackend/*.sql 
+*.sql 
+*.sql
