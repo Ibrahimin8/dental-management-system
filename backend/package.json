@@ -42,6 +42,7 @@
     "@types/nodemailer": "^8.0.1",
     "@types/passport-jwt": "^4.0.1",
     "@types/streamifier": "^0.1.2",
+    "dotenv-cli": "^11.1.0",
     "prisma-erd-generator": "^3.2.1",
     "ts-loader": "^9.6.2",
     "ts-node": "^10.9.2",
