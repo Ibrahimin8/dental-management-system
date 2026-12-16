@@ -1,0 +1,24 @@
+name: Cleanup Preview
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    types:
+      - closed
+
+concurrency:
+  group: cleanup-pr-${{ github.event.number }}
+  cancel-in-progress: false
+
+jobs:
+  delete_neon_branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete Neon preview branch
+        uses: neondatabase/delete-branch-action@v3
+        with:
+          project_id: ${{ vars.NEON_PROJECT_ID }}
+          branch: pr-${{ github.event.number }}
+          api_key: ${{ secrets.NEON_API_KEY }}
