@@ -7,7 +7,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   const allowedOrigins = (
-    process.env.CORS_ORIGINS ?? 'http://localhost:5173,http://localhost:8081'
+    process.env.CORS_ORIGINS ?? 'https://dental-management-system-two.vercel.app,http://localhost:5173,http://localhost:8081'
   )
     .split(',')
     .map((origin) => origin.trim().replace(/\/+$/, ''))

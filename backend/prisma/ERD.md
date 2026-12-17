@@ -113,6 +113,7 @@ GENERAL GENERAL
     String email 
     String passwordHash 
     String phone "❓"
+    String Testimonial "❓"
     Role role 
     Boolean isActive 
     DateTime lastLoginAt "❓"
